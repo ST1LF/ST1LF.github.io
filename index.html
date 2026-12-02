@@ -375,7 +375,15 @@ function watchNotes(uid) {
 
 async function addNote(text) {
   if (!auth.currentUser) return;
-  try { await addDoc(collection(db, "users", auth.currentUser.uid, "notes"), { text, createdAt: serverTimestamp() }); }
+  try {
+    const user = auth.currentUser;
+    await addDoc(collection(db, "users", user.uid, "notes"), {
+      text,
+      authorName: user.displayName || user.email || "Без имени",
+      authorEmail: user.email || "",
+      createdAt: serverTimestamp()
+    });
+  }
   catch (e) { msg(e.message || String(e)); }
 }
 
