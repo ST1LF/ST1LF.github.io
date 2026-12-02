@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silent Hill — Admin Archive</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -21,6 +22,7 @@
   --ok:#a9b39a;
   --err:#d19b8c;
 }
+
 * { box-sizing:border-box; }
 
 body {
@@ -45,7 +47,10 @@ h1 {
   margin:0 0 8px;
 }
 
-.lead { color:#8e9088; margin:0 0 26px; }
+.lead {
+  color:#8e9088;
+  margin:0 0 26px;
+}
 
 .panel {
   background:linear-gradient(180deg,var(--paper),#9b9a8f);
@@ -71,7 +76,10 @@ h2 {
   margin:0;
 }
 
-.count { color:var(--muted); font-size:.9rem; }
+.count {
+  color:var(--muted);
+  font-size:.9rem;
+}
 
 .note {
   background:#c9c8bd;
@@ -90,7 +98,7 @@ h2 {
   font-weight:700;
 }
 
-.email,.date {
+.email {
   font-size:.82rem;
   color:var(--muted);
   margin-top:5px;
@@ -112,8 +120,14 @@ button {
   cursor:pointer;
 }
 
-button:hover { background:var(--rust); }
-button:disabled { opacity:.5; cursor:wait; }
+button:hover {
+  background:var(--rust);
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
 
 .delete {
   background:var(--blood);
@@ -128,8 +142,16 @@ button:disabled { opacity:.5; cursor:wait; }
   overflow-wrap:anywhere;
 }
 
-.empty { color:var(--muted); padding:20px 0; }
-.back { display:inline-block; margin-top:18px; color:#b4b3a8; }
+.empty {
+  color:var(--muted);
+  padding:20px 0;
+}
+
+.back {
+  display:inline-block;
+  margin-top:18px;
+  color:#b4b3a8;
+}
 </style>
 </head>
 
@@ -157,6 +179,7 @@ button:disabled { opacity:.5; cursor:wait; }
 </main>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
@@ -172,6 +195,7 @@ import {
   doc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAsbYDxbTMNdcQjrUI9_O6MNv9-vwjSNIc",
   authDomain: "psina-687b9.firebaseapp.com",
@@ -181,9 +205,11 @@ const FIREBASE_CONFIG = {
 
 const ADMIN_UID = "VegN3tft05fF7gWQVPXA4Cq0FJm2";
 
+
 const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
 
 const notesEl = document.getElementById("notes");
 const msgEl = document.getElementById("msg");
@@ -192,17 +218,21 @@ const refreshBtn = document.getElementById("refresh");
 
 let loading = false;
 
+
 function showMessage(message, isError = true) {
   msgEl.textContent = message || "";
   msgEl.style.color = isError ? "var(--err)" : "var(--ok)";
 }
 
+
 function formatDate(timestamp) {
   if (!timestamp || typeof timestamp.toDate !== "function") {
     return "Дата пока не указана";
   }
+
   return timestamp.toDate().toLocaleString("ru-RU");
 }
+
 
 function renderNotes(items) {
   notesEl.textContent = "";
@@ -224,7 +254,7 @@ function renderNotes(items) {
     head.className = "note-head";
 
     const author = document.createElement("span");
-    author.textContent = item.authorName || `Пользователь ${item.userId}`;
+    author.textContent = `Пользователь ${item.userId}`;
 
     const date = document.createElement("span");
     date.textContent = formatDate(item.createdAt);
@@ -233,11 +263,11 @@ function renderNotes(items) {
 
     const email = document.createElement("div");
     email.className = "email";
-    email.textContent = item.authorEmail || `UID: ${item.userId}`;
+    email.textContent = `UID: ${item.userId}`;
 
     const content = document.createElement("p");
     content.className = "note-text";
-    content.textContent = item.text || "";
+    content.textContent = item.text || "(Пустая заметка)";
 
     const remove = document.createElement("button");
     remove.className = "delete";
@@ -245,23 +275,30 @@ function renderNotes(items) {
     remove.textContent = "Удалить заметку";
 
     remove.addEventListener("click", async () => {
-      if (!confirm("Удалить эту заметку без возможности восстановления?")) return;
+      if (!confirm("Удалить эту заметку без возможности восстановления?")) {
+        return;
+      }
 
       remove.disabled = true;
 
       try {
-        await deleteDoc(doc(db, "users", item.userId, "notes", item.id));
+        await deleteDoc(
+          doc(db, "users", item.userId, "notes", item.id)
+        );
 
         card.remove();
         showMessage("Заметка удалена.", false);
 
         const remaining = notesEl.querySelectorAll(".note").length;
+
         countEl.textContent = `Всего записей: ${remaining}`;
 
         if (remaining === 0) {
           notesEl.innerHTML = '<p class="empty">Пока нет заметок.</p>';
         }
+
       } catch (error) {
+        console.error("Delete error:", error);
         showMessage("Ошибка удаления: " + error.message);
         remove.disabled = false;
       }
@@ -272,79 +309,122 @@ function renderNotes(items) {
   }
 }
 
+
 async function loadArchive() {
-  if (auth.currentUser?.uid !== ADMIN_UID || loading) return;
+  if (auth.currentUser?.uid !== ADMIN_UID || loading) {
+    return;
+  }
 
   loading = true;
   refreshBtn.disabled = true;
+
   showMessage("");
   countEl.textContent = "Загрузка архива...";
   notesEl.innerHTML = '<p class="empty">Загрузка архива...</p>';
 
   try {
-    const usersSnapshot = await getDocs(collection(db, "users"));
 
-    const results = await Promise.all(
-      usersSnapshot.docs.map(async userDoc => {
-        const userId = userDoc.id;
-
-        const notesSnapshot = await getDocs(
-          collection(db, "users", userId, "notes")
-        );
-
-        return notesSnapshot.docs.map(noteDoc => ({
-          id: noteDoc.id,
-          userId,
-          ...noteDoc.data()
-        }));
-      })
+    const usersSnapshot = await getDocs(
+      collection(db, "users")
     );
 
-    const allNotes = results.flat();
+    console.log("Найдено пользователей:", usersSnapshot.size);
+
+    const allNotes = [];
+
+    for (const userDoc of usersSnapshot.docs) {
+
+      const userId = userDoc.id;
+
+      console.log("Проверяем пользователя:", userId);
+
+      const notesSnapshot = await getDocs(
+        collection(db, "users", userId, "notes")
+      );
+
+      console.log(
+        "Заметок у пользователя:",
+        userId,
+        notesSnapshot.size
+      );
+
+      for (const noteDoc of notesSnapshot.docs) {
+
+        const data = noteDoc.data();
+
+        allNotes.push({
+          id: noteDoc.id,
+          userId: userId,
+          createdAt: data.createdAt,
+          text: data.text
+        });
+
+      }
+    }
 
     allNotes.sort((a, b) => {
       const dateA = a.createdAt?.toMillis?.() || 0;
       const dateB = b.createdAt?.toMillis?.() || 0;
+
       return dateB - dateA;
     });
 
+    console.log("Всего найдено заметок:", allNotes.length);
+
     renderNotes(allNotes);
+
     showMessage("Архив успешно загружен.", false);
 
   } catch (error) {
+
     console.error("Archive error:", error);
 
     showMessage("Ошибка загрузки: " + error.message);
+
     countEl.textContent = "Ошибка загрузки";
     notesEl.textContent = "Не удалось загрузить заметки.";
+
   } finally {
+
     loading = false;
     refreshBtn.disabled = false;
+
   }
 }
 
+
 onAuthStateChanged(auth, user => {
+
   if (!user) {
+
     countEl.textContent = "Требуется вход";
     notesEl.textContent = "Сначала войдите в свой аккаунт на главной странице.";
     showMessage("Вы не авторизованы.");
+
     refreshBtn.disabled = true;
     return;
+
   }
 
   if (user.uid !== ADMIN_UID) {
+
     countEl.textContent = "Доступ запрещён";
     notesEl.textContent = "У этого аккаунта нет прав администратора.";
     showMessage("Доступ запрещён.");
+
     refreshBtn.disabled = true;
     return;
+
   }
 
   refreshBtn.disabled = false;
   loadArchive();
+
 });
 
+
 refreshBtn.addEventListener("click", loadArchive);
+
 </script>
 </body>
 </html>
