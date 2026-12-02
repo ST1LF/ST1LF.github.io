@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,24 +8,136 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#1b1c1a;--deep:#0b0c0b;--fog:#9a9c95;--paper:#b4b3a8;--ink:#1d1e1b;--muted:#53554e;--line:#7f8077;--rust:#8a4630;--blood:#5a1d18;--ok:#a9b39a;--err:#d19b8c}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:54px 20px;color:#c4c4ba;font-family:"Courier Prime","Courier New",monospace;background:radial-gradient(1000px 600px at 50% -10%,#3a3c38 0%,transparent 70%),linear-gradient(180deg,var(--bg),var(--deep));background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.3'/></svg>")}
-main{position:relative;max-width:850px;margin:auto}h1{font:400 clamp(2rem,7vw,3.2rem)/1 "IM Fell English SC",Georgia,serif;color:#d2d1c6;text-shadow:2px 2px 0 var(--blood);margin:0 0 8px}.lead{color:#8e9088;margin:0 0 26px;line-height:1.5}
-.panel{background:linear-gradient(180deg,var(--paper),#9b9a8f);color:var(--ink);border:2px solid #3b3c38;padding:20px;box-shadow:0 0 0 5px #121311,0 24px 60px #0009}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
-h2{font:400 1.5rem "IM Fell English SC",Georgia,serif;margin:0}.count{color:var(--muted);font-size:.9rem}
-.note{background:#c9c8bd;border:1px solid var(--line);border-left:4px solid var(--rust);padding:14px;margin:10px 0;overflow-wrap:anywhere}
-.note-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}.email,.date{font-size:.82rem;color:var(--muted);margin-top:5px}.note-text{white-space:pre-wrap;margin:12px 0;line-height:1.5}
-button{font:inherit;font-weight:700;border:1px solid #2a2b28;background:#3a3c38;color:#cfcec3;padding:9px 12px;cursor:pointer}button:hover{background:var(--rust)}button:disabled{opacity:.5;cursor:wait}.delete{background:var(--blood);color:#eee;border-color:#2a0f0c}
-.msg{margin:16px 2px;color:var(--err);font-weight:700}.empty{color:var(--muted);padding:20px 0}.hidden{display:none!important}.back{display:inline-block;margin-top:18px;color:#b4b3a8}
+:root {
+  --bg:#1b1c1a;
+  --deep:#0b0c0b;
+  --paper:#b4b3a8;
+  --ink:#1d1e1b;
+  --muted:#53554e;
+  --rust:#8a4630;
+  --blood:#5a1d18;
+  --ok:#a9b39a;
+  --err:#d19b8c;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:54px 20px;
+  color:#c4c4ba;
+  font-family:"Courier Prime","Courier New",monospace;
+  background:radial-gradient(1000px 600px at 50% -10%,#3a3c38 0%,transparent 70%),linear-gradient(180deg,var(--bg),var(--deep));
+  background-attachment:fixed;
+}
+
+main {
+  max-width:850px;
+  margin:auto;
+}
+
+h1 {
+  font:400 clamp(2rem,7vw,3.2rem)/1 "IM Fell English SC",Georgia,serif;
+  color:#d2d1c6;
+  text-shadow:2px 2px 0 var(--blood);
+  margin:0 0 8px;
+}
+
+.lead { color:#8e9088; margin:0 0 26px; }
+
+.panel {
+  background:linear-gradient(180deg,var(--paper),#9b9a8f);
+  color:var(--ink);
+  border:2px solid #3b3c38;
+  padding:20px;
+  box-shadow:0 0 0 5px #121311,0 24px 60px #0009;
+}
+
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid #7f8077;
+  padding-bottom:14px;
+  margin-bottom:16px;
+}
+
+h2 {
+  font:400 1.5rem "IM Fell English SC",Georgia,serif;
+  margin:0;
+}
+
+.count { color:var(--muted); font-size:.9rem; }
+
+.note {
+  background:#c9c8bd;
+  border:1px solid #7f8077;
+  border-left:4px solid var(--rust);
+  padding:14px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+
+.note-head {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-weight:700;
+}
+
+.email,.date {
+  font-size:.82rem;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.note-text {
+  white-space:pre-wrap;
+  margin:12px 0;
+  line-height:1.5;
+}
+
+button {
+  font:inherit;
+  font-weight:700;
+  border:1px solid #2a2b28;
+  background:#3a3c38;
+  color:#cfcec3;
+  padding:9px 12px;
+  cursor:pointer;
+}
+
+button:hover { background:var(--rust); }
+button:disabled { opacity:.5; cursor:wait; }
+
+.delete {
+  background:var(--blood);
+  color:#eee;
+  border-color:#2a0f0c;
+}
+
+.msg {
+  margin:16px 2px;
+  color:var(--err);
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.empty { color:var(--muted); padding:20px 0; }
+.back { display:inline-block; margin-top:18px; color:#b4b3a8; }
 </style>
 </head>
+
 <body>
 <main>
   <h1>Silent Hill</h1>
   <p class="lead">Архив записей · закрытая панель администратора</p>
+
   <section class="panel">
     <div class="toolbar">
       <div>
@@ -33,16 +146,30 @@ button{font:inherit;font-weight:700;border:1px solid #2a2b28;background:#3a3c38;
       </div>
       <button id="refresh" type="button">Обновить</button>
     </div>
-    <div id="notes"><p class="empty">Загрузка архива…</p></div>
+
+    <div id="notes">
+      <p class="empty">Загрузка архива…</p>
+    </div>
   </section>
+
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
   <a class="back" href="./index.html">← Вернуться на главную</a>
 </main>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 import {
-  getFirestore, collectionGroup, onSnapshot, query, orderBy, deleteDoc, doc
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  deleteDoc,
+  doc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const FIREBASE_CONFIG = {
@@ -51,28 +178,36 @@ const FIREBASE_CONFIG = {
   projectId: "psina-687b9",
   appId: "1:117680586779:web:40adbc82306159f584b8be"
 };
+
 const ADMIN_UID = "VegN3tft05fF7gWQVPXA4Cq0FJm2";
 
 const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
 const notesEl = document.getElementById("notes");
 const msgEl = document.getElementById("msg");
 const countEl = document.getElementById("count");
-let stopWatching = null;
-let cachedNotes = [];
+const refreshBtn = document.getElementById("refresh");
+
+let loading = false;
 
 function showMessage(message, isError = true) {
   msgEl.textContent = message || "";
   msgEl.style.color = isError ? "var(--err)" : "var(--ok)";
 }
+
 function formatDate(timestamp) {
-  if (!timestamp || typeof timestamp.toDate !== "function") return "Дата пока не указана";
+  if (!timestamp || typeof timestamp.toDate !== "function") {
+    return "Дата пока не указана";
+  }
   return timestamp.toDate().toLocaleString("ru-RU");
 }
+
 function renderNotes(items) {
   notesEl.textContent = "";
   countEl.textContent = `Всего записей: ${items.length}`;
+
   if (!items.length) {
     const empty = document.createElement("p");
     empty.className = "empty";
@@ -80,16 +215,20 @@ function renderNotes(items) {
     notesEl.append(empty);
     return;
   }
+
   for (const item of items) {
     const card = document.createElement("article");
     card.className = "note";
 
     const head = document.createElement("div");
     head.className = "note-head";
+
     const author = document.createElement("span");
     author.textContent = item.authorName || `Пользователь ${item.userId}`;
+
     const date = document.createElement("span");
     date.textContent = formatDate(item.createdAt);
+
     head.append(author, date);
 
     const email = document.createElement("div");
@@ -104,14 +243,26 @@ function renderNotes(items) {
     remove.className = "delete";
     remove.type = "button";
     remove.textContent = "Удалить заметку";
+
     remove.addEventListener("click", async () => {
       if (!confirm("Удалить эту заметку без возможности восстановления?")) return;
+
       remove.disabled = true;
+
       try {
         await deleteDoc(doc(db, "users", item.userId, "notes", item.id));
+
+        card.remove();
         showMessage("Заметка удалена.", false);
+
+        const remaining = notesEl.querySelectorAll(".note").length;
+        countEl.textContent = `Всего записей: ${remaining}`;
+
+        if (remaining === 0) {
+          notesEl.innerHTML = '<p class="empty">Пока нет заметок.</p>';
+        }
       } catch (error) {
-        showMessage("Не удалось удалить заметку: " + (error.message || error));
+        showMessage("Ошибка удаления: " + error.message);
         remove.disabled = false;
       }
     });
@@ -120,43 +271,80 @@ function renderNotes(items) {
     notesEl.append(card);
   }
 }
-function startArchive() {
-  if (stopWatching) stopWatching();
+
+async function loadArchive() {
+  if (auth.currentUser?.uid !== ADMIN_UID || loading) return;
+
+  loading = true;
+  refreshBtn.disabled = true;
   showMessage("");
-  countEl.textContent = "Загрузка…";
-  notesEl.innerHTML = '<p class="empty">Загрузка архива…</p>';
-  const q = query(collectionGroup(db, "notes"), orderBy("createdAt", "desc"));
-  stopWatching = onSnapshot(q, snapshot => {
-    cachedNotes = snapshot.docs.map(d => ({
-      id: d.id,
-      userId: d.ref.parent.parent?.id || "unknown",
-      ...d.data()
-    }));
-    renderNotes(cachedNotes);
-  }, error => {
-    showMessage("Ошибка загрузки. Проверьте Firestore Rules: " + error.message);
-    countEl.textContent = "Нет доступа";
-  });
+  countEl.textContent = "Загрузка архива...";
+  notesEl.innerHTML = '<p class="empty">Загрузка архива...</p>';
+
+  try {
+    const usersSnapshot = await getDocs(collection(db, "users"));
+
+    const results = await Promise.all(
+      usersSnapshot.docs.map(async userDoc => {
+        const userId = userDoc.id;
+
+        const notesSnapshot = await getDocs(
+          collection(db, "users", userId, "notes")
+        );
+
+        return notesSnapshot.docs.map(noteDoc => ({
+          id: noteDoc.id,
+          userId,
+          ...noteDoc.data()
+        }));
+      })
+    );
+
+    const allNotes = results.flat();
+
+    allNotes.sort((a, b) => {
+      const dateA = a.createdAt?.toMillis?.() || 0;
+      const dateB = b.createdAt?.toMillis?.() || 0;
+      return dateB - dateA;
+    });
+
+    renderNotes(allNotes);
+    showMessage("Архив успешно загружен.", false);
+
+  } catch (error) {
+    console.error("Archive error:", error);
+
+    showMessage("Ошибка загрузки: " + error.message);
+    countEl.textContent = "Ошибка загрузки";
+    notesEl.textContent = "Не удалось загрузить заметки.";
+  } finally {
+    loading = false;
+    refreshBtn.disabled = false;
+  }
 }
+
 onAuthStateChanged(auth, user => {
-  if (stopWatching) { stopWatching(); stopWatching = null; }
   if (!user) {
     countEl.textContent = "Требуется вход";
-    notesEl.textContent = "Сначала войдите в свой аккаунт на главной странице, затем откройте архив.";
+    notesEl.textContent = "Сначала войдите в свой аккаунт на главной странице.";
     showMessage("Вы не авторизованы.");
+    refreshBtn.disabled = true;
     return;
   }
+
   if (user.uid !== ADMIN_UID) {
     countEl.textContent = "Доступ запрещён";
     notesEl.textContent = "У этого аккаунта нет прав администратора.";
     showMessage("Доступ запрещён.");
+    refreshBtn.disabled = true;
     return;
   }
-  startArchive();
+
+  refreshBtn.disabled = false;
+  loadArchive();
 });
-document.getElementById("refresh").addEventListener("click", () => {
-  if (auth.currentUser?.uid === ADMIN_UID) startArchive();
-});
+
+refreshBtn.addEventListener("click", loadArchive);
 </script>
 </body>
 </html>
