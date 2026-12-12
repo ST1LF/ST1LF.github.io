@@ -4,17 +4,29 @@
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   const targetUrl = event.notification.data?.url || self.location.origin;
+
   event.waitUntil((async () => {
-    const windows = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    const windows = await clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    });
+
     for (const client of windows) {
       if ("focus" in client) {
         await client.focus();
-        if ("navigate" in client && targetUrl) await client.navigate(targetUrl);
+
+        if ("navigate" in client && targetUrl) {
+          await client.navigate(targetUrl);
+        }
+
         return;
       }
     }
-    if (clients.openWindow) await clients.openWindow(targetUrl);
-  })();
+
+    if (clients.openWindow) {
+      await clients.openWindow(targetUrl);
+    }
+  })());
 });
 
 importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
@@ -31,15 +43,17 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage(payload => {
-  // FCM automatically displays notification payloads.
-  // For data-only payloads, display a notification ourselves.
   if (payload.notification) return;
 
   const title = payload.data?.title || "Silent Hill";
+
   const options = {
     body: payload.data?.body || "Получено новое уведомление.",
     icon: "./images/file.png",
-    data: { url: payload.data?.url || self.location.origin }
+    data: {
+      url: payload.data?.url || self.location.origin
+    }
   };
+
   return self.registration.showNotification(title, options);
 });
