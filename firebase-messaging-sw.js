@@ -1,34 +1,3 @@
-/* Firebase Cloud Messaging service worker for Silent Hill.
-   Public Firebase web configuration only; never put private server keys here. */
-
-self.addEventListener("notificationclick", event => {
-  event.notification.close();
-  const targetUrl = event.notification.data?.url || self.location.origin;
-
-  event.waitUntil((async () => {
-    const windows = await clients.matchAll({
-      type: "window",
-      includeUncontrolled: true
-    });
-
-    for (const client of windows) {
-      if ("focus" in client) {
-        await client.focus();
-
-        if ("navigate" in client && targetUrl) {
-          await client.navigate(targetUrl);
-        }
-
-        return;
-      }
-    }
-
-    if (clients.openWindow) {
-      await clients.openWindow(targetUrl);
-    }
-  })());
-});
-
 importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
 
@@ -40,20 +9,28 @@ firebase.initializeApp({
   appId: "1:117680586779:web:40adbc82306159f584b8be"
 });
 
-const messaging = firebase.messaging();
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const url = event.notification.data?.url || self.location.origin;
 
-messaging.onBackgroundMessage(payload => {
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+      const existing = list.find(c => "focus" in c);
+      if (existing) return existing.focus();
+      return clients.openWindow?.(url);
+    })
+  );
+});
+
+firebase.messaging().onBackgroundMessage(payload => {
   if (payload.notification) return;
 
-  const title = payload.data?.title || "Silent Hill";
-
-  const options = {
-    body: payload.data?.body || "Получено новое уведомление.",
-    icon: "./images/file.png",
-    data: {
-      url: payload.data?.url || self.location.origin
+  return self.registration.showNotification(
+    payload.data?.title || "Silent Hill",
+    {
+      body: payload.data?.body || "Получено новое уведомление.",
+      icon: "./images/file.png",
+      data: { url: payload.data?.url || self.location.origin }
     }
-  };
-
-  return self.registration.showNotification(title, options);
+  );
 });
