@@ -25,7 +25,6 @@ body{
   background-attachment:fixed;
   display:grid; place-items:center; padding:64px 20px;
 }
-/* зерно плёнки и виньетка */
 body::before{
   content:""; position:fixed; inset:0; z-index:4; pointer-events:none; opacity:.22; mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/200/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
@@ -34,7 +33,6 @@ body::after{
   content:""; position:fixed; inset:0; z-index:4; pointer-events:none;
   background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%);
 }
-/* верхняя и нижняя ржавые линии */
 .stripes{
   position:fixed; left:0; right:0; height:6px; z-index:5;
   background:linear-gradient(90deg,#2a2b28,var(--rust) 50%,#2a2b28);
@@ -98,6 +96,7 @@ h1{
 .meta{font-size:.88rem; color:var(--muted); border-top:1px solid var(--line); padding-top:12px}
 
 .notes{border-top:1px solid var(--line); padding-top:16px; display:grid; gap:12px}
+.notes.no-divider{border-top:0;padding-top:0}
 .notes h2{margin:0; font-family:"IM Fell English SC",Georgia,serif; font-weight:400; font-size:1.3rem}
 .add{display:flex; gap:8px}
 .add input{flex:1; min-width:0; font:inherit; padding:11px 12px; border:1px solid #2a2b28; border-radius:2px; background:#d0cfc4; color:var(--ink)}
@@ -176,7 +175,7 @@ h1{
       </div>
       <div class="meta" id="userMeta"></div>
 
-      <div class="notes" style="border-top:0;padding-top:0">
+      <div class="notes no-divider">
         <button class="notify" id="enableNotifications" type="button">Включить push-уведомления</button>
         <div class="notification-help" id="notificationStatus" role="status" aria-live="polite">
           Уведомления можно включить отдельно для этого браузера.
@@ -204,7 +203,6 @@ h1{
 </main>
 
 <script type="module">
-/* Ключи Firebase (публичные, их можно хранить в репозитории). */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAsbYDxbTMNdcQjrUI9_O6MNv9-vwjSNIc",
   authDomain: "psina-687b9.firebaseapp.com",
@@ -240,7 +238,6 @@ const app  = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db   = getFirestore(app);
 
-/* ---------- Push-уведомления через Firebase Cloud Messaging ---------- */
 const VAPID_KEY = "BMXi_Uu545VUXQjkvLBdgO4VRtNjv6uctvvSJ2GUy-tlUc4Cg52PsnWsbQ0vN-FSD15dDjErJNqe1WZfCfOOX94";
 let messagingInstance = null;
 
@@ -321,7 +318,6 @@ $("copyNotificationToken").addEventListener("click", async () => {
   }
 });
 
-/* ---------- Вход и выход ---------- */
 const ERRORS = {
   "auth/cancelled-popup-request": "Окно входа было закрыто или запущено второй раз. Нажми кнопку один раз и дождись окна.",
   "auth/popup-closed-by-user": "Окно входа закрыто до завершения. Попробуй ещё раз.",
@@ -379,7 +375,6 @@ async function signIn(name) {
 
 getRedirectResult(auth).catch(showError);
 
-/* ---------- Вход и регистрация по email и паролю ---------- */
 let authMode = "login";
 
 function setAuthMode(mode) {
@@ -459,7 +454,6 @@ async function logout() {
   catch (e) { msg(e.message || String(e)); }
 }
 
-/* ---------- Заметки в Firestore: users/{uid}/notes ---------- */
 let unsubNotes = null;
 
 function renderNotes(items) {
@@ -503,7 +497,6 @@ async function removeNote(id) {
   catch (e) { msg(e.message || String(e)); }
 }
 
-/* ---------- Отображение ---------- */
 function render(user) {
   $("signedOut").classList.toggle("hidden", !!user);
   $("signedIn").classList.toggle("hidden", !user);
@@ -520,7 +513,6 @@ function render(user) {
   else { img.classList.add("hidden"); $("avatarFallback").classList.remove("hidden"); }
 }
 
-/* ---------- Слушатели ---------- */
 document.querySelectorAll(".prov").forEach(b => b.addEventListener("click", () => signIn(b.dataset.provider)));
 $("logout").addEventListener("click", logout);
 $("addForm").addEventListener("submit", async e => {
